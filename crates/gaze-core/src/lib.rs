@@ -284,6 +284,11 @@ impl GazePipelineEngine {
 
 use std::ptr::addr_of_mut;
 
+pub const INPUT_LANDMARK_LEN: usize = 33;
+pub const OUTPUT_PRED_LEN: usize = 16;
+pub const WEIGHTS_LEN: usize = 36;
+pub const METRICS_LEN: usize = 7;
+
 /// Static input buffer for 33 landmark elements:
 /// [0..8]: 4 canthus landmarks (left_inner x,y, left_outer x,y, right_inner x,y, right_outer x,y)
 /// [8..18]: 5 left iris landmarks (x,y)
@@ -293,7 +298,7 @@ use std::ptr::addr_of_mut;
 /// [30]: pitch
 /// [31]: yaw
 /// [32]: roll
-static mut INPUT_LANDMARK_BUFFER: [f64; 33] = [0.0; 33];
+static mut INPUT_LANDMARK_BUFFER: [f64; INPUT_LANDMARK_LEN] = [0.0; INPUT_LANDMARK_LEN];
 
 /// Static output buffer for 16 prediction elements:
 /// [0]: raw_x
@@ -312,11 +317,11 @@ static mut INPUT_LANDMARK_BUFFER: [f64; 33] = [0.0; 33];
 /// [13]: saccade_event (0 = None, 1 = SaccadeNext, 2 = SaccadePrev)
 /// [14]: pursuit_progress (0.0 .. 1.0)
 /// [15]: is_valid (1.0 if valid, 0.0 otherwise)
-static mut OUTPUT_PRED_BUFFER: [f64; 16] = [0.0; 16];
+static mut OUTPUT_PRED_BUFFER: [f64; OUTPUT_PRED_LEN] = [0.0; OUTPUT_PRED_LEN];
 /// Static buffer for 36 regression weights (coeffs_x[0..18] followed by coeffs_y[0..18]).
-static mut WEIGHTS_BUFFER: [f64; 36] = [0.0; 36];
+static mut WEIGHTS_BUFFER: [f64; WEIGHTS_LEN] = [0.0; WEIGHTS_LEN];
 /// Static buffer for 7 calibration metrics.
-static mut METRICS_BUFFER: [f64; 7] = [0.0; 7];
+static mut METRICS_BUFFER: [f64; METRICS_LEN] = [0.0; METRICS_LEN];
 
 #[no_mangle]
 pub extern "C" fn gaze_get_input_buffer_ptr() -> *mut f64 {
@@ -767,5 +772,13 @@ mod tests {
         }
 
         gaze_engine_destroy(engine_ptr);
+    }
+
+    #[test]
+    fn test_c_abi_layout_constants() {
+        assert_eq!(INPUT_LANDMARK_LEN, 33);
+        assert_eq!(OUTPUT_PRED_LEN, 16);
+        assert_eq!(WEIGHTS_LEN, 36);
+        assert_eq!(METRICS_LEN, 7);
     }
 }

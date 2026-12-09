@@ -1,4 +1,4 @@
-import { CalibrationSample } from './types';
+import type { CalibrationSample } from './types';
 import { expand7Dto18D } from './feature-extractor';
 
 export interface CalibrationFitResult {

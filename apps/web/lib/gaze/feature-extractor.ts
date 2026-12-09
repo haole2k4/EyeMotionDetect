@@ -1,6 +1,6 @@
-import { FaceLandmarkerResult, NormalizedLandmark } from '@mediapipe/tasks-vision';
+import type { FaceLandmarkerResult, NormalizedLandmark } from '@mediapipe/tasks-vision';
 import { LANDMARKS } from './mediapipe';
-import { GazeFeatures } from './types';
+import type { GazeFeatures } from './types';
 
 export type { GazeFeatures };
 
