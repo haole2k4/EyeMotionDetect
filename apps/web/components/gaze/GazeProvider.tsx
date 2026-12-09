@@ -127,6 +127,7 @@ export interface GazeContextType {
   setInteractionMode: (mode: 'default' | 'confirm') => void;
   getLatestFeatures: () => GazeFeatures | null;
   getEarThreshold: () => number;
+  getSharedBuffer: () => SharedGazeBuffer | null;
   // Các hàm mới cho Giai đoạn 3 & 4:
   registerMagneticTargets?: (targets: MagneticTargetSpec[]) => void;
   clearMagneticTargets?: () => void;
@@ -761,6 +762,7 @@ export function GazeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const getLatestFeatures = useCallback(() => latestFeaturesRef.current, []);
+  const getSharedBuffer = useCallback(() => sharedBufferRef.current, []);
 
   const contextValue = useMemo<GazeContextType>(
     () => ({
@@ -774,6 +776,7 @@ export function GazeProvider({ children }: { children: React.ReactNode }) {
       setInteractionMode,
       getLatestFeatures,
       getEarThreshold,
+      getSharedBuffer,
       registerMagneticTargets,
       clearMagneticTargets,
       recordImplicitDrift,
@@ -793,6 +796,7 @@ export function GazeProvider({ children }: { children: React.ReactNode }) {
       setInteractionMode,
       getLatestFeatures,
       getEarThreshold,
+      getSharedBuffer,
       registerMagneticTargets,
       clearMagneticTargets,
       recordImplicitDrift,

@@ -245,6 +245,23 @@ test('Accessibility & 144Hz cursor hot-path contracts', () => {
   const cursorSrc = fs.readFileSync(path.join(WEB_ROOT, 'lib/gaze/mouse-controller.ts'), 'utf8');
   assert.match(cursorSrc, /translate3d\(/, 'Cursor must position via GPU-composited translate3d');
 
+  const providerSrc = fs.readFileSync(
+    path.join(WEB_ROOT, 'components/gaze/GazeProvider.tsx'),
+    'utf8',
+  );
+  assert.match(
+    providerSrc,
+    /getSharedBuffer\s*:\s*\(\)\s*=>\s*SharedGazeBuffer\s*\|\s*null/,
+    'GazeProvider must expose getSharedBuffer for zero-copy rAF HUD consumers',
+  );
+
+  const rustLibSrc = fs.readFileSync(path.join(REPO_ROOT, 'crates/gaze-core/src/lib.rs'), 'utf8');
+  assert.match(
+    rustLibSrc,
+    new RegExp(`OUTPUT_PRED_LEN\\s*:\\s*usize\\s*=\\s*${SHARED_GAZE_BUFFER_LENGTH}\\b`),
+    'Rust OUTPUT_PRED_LEN must stay locked to SHARED_GAZE_BUFFER_LENGTH (16) for WASM ABI compatibility',
+  );
+
   const mcqSrc = fs.readFileSync(path.join(WEB_ROOT, 'components/mcq/MCQBoard.tsx'), 'utf8');
   assert.match(mcqSrc, /<h1[^>]*text-2xl/, 'Question heading must remain >= 24px (text-2xl)');
 

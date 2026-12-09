@@ -91,6 +91,49 @@ const eslintConfig = [
       ],
     },
   },
+  {
+    files: [
+      "app/user/exams/**/*.{ts,tsx}",
+      "components/mcq/**/*.{ts,tsx}",
+      "components/gaze/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@tensorflow/tfjs",
+              message:
+                "TensorFlow.js is banned in the gaze pipeline. Use crates/gaze-core (WASM) instead.",
+            },
+            {
+              name: "@radix-ui/react-alert-dialog",
+              message:
+                "Pointer-only AlertDialog traps motor-impaired gaze users in exam/gaze views. Use a gaze-accessible modal whose buttons are registered via registerMagneticTargets.",
+            },
+            {
+              name: "@/components/ui/alert-dialog",
+              message:
+                "Pointer-only AlertDialog traps motor-impaired gaze users in exam/gaze views. Use a gaze-accessible modal whose buttons are registered via registerMagneticTargets.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["@tensorflow/*"],
+              message:
+                "TensorFlow.js packages are banned in the gaze pipeline. Use crates/gaze-core (WASM) instead.",
+            },
+            {
+              group: ["**/ui/alert-dialog"],
+              message:
+                "Pointer-only AlertDialog traps motor-impaired gaze users in exam/gaze views. Use a gaze-accessible modal whose buttons are registered via registerMagneticTargets.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ];
 
 export default eslintConfig;
